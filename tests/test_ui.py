@@ -120,7 +120,7 @@ def test_bertopic_entrenado_devuelve_estructura_comun(pipeline_falso):
 
 
 def test_conteo_bertopic_no_cuenta_atipicos_como_tema_cero(pipeline_falso):
-    """Los atípicos (-1) no se suman a ningún tema: columna dedicada al final."""
+    """Los atípicos (-1) no se suman a ningún tema válido."""
     resumen_bert = {
         "nombre": "BERTopic", "n_documentos": 4, "n_temas": 1,
         "temas": [{"tema": 0, "palabras": ["a", "b"], "pesos_ctfidf": [1, 0],
@@ -135,8 +135,8 @@ def test_conteo_bertopic_no_cuenta_atipicos_como_tema_cero(pipeline_falso):
 
     conteos = adaptadores.conteo_por_tema(res["pesos"], np.array([0, 1, 2, 3]),
                                           asignaciones=res["asignaciones"])
-    assert conteos[:1] == [2]   # tema 0: dos noticias
-    assert conteos[-1] == 2     # atípicos: columna propia
+    assert conteos == [2]  # tema 0: dos noticias, sin sumar atípicos
+    assert sum(conteos) == 2
 
 
 def test_noticias_representativas_bertopic_usa_representativos_y_sin_peso(pipeline_falso):
