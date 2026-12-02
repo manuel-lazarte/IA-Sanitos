@@ -1,0 +1,8 @@
+# Tema inicial coherente con los componentes personalizados.
+[theme]
+base = "light"
+primaryColor = "#BD3446"
+backgroundColor = "#F6F6F2"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B1F24"
+font = "sans serif"
